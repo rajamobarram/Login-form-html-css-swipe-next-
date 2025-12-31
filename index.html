@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Left to right switch</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+         
+<!-- Form Container -->
+<div id="wrapper">
+    <!-- Login Form -->
+    <form id="login-side" class="form">
+      <h1>Login Form</h1>
+      <input type="text" placeholder="Your Username...">
+      <input type="password" placeholder="Your Password...">
+      <button type="submit">Submit</button>
+      <p class="switch-animation">Don't have an account? <a href="#">Sign up</a></p>
+    </form>
+    <!-- Sign Up Form -->
+    <form id="signup-side" class="form">
+      <h1>Signup Form</h1>
+      <input type="text" placeholder="Enter Username...">
+      <input type="email" placeholder="Enter Email...">
+      <input type="password" placeholder="Enter Password">
+      <button type="submit">Submit</button>
+      <p class="switch-animation">Already have an account? <a href="#">Login</a></p>
+    </form>
+</div>
+      
+    <script>
+        // Form Container 
+  const formArea = document.getElementById('wrapper');
+  
+  // Form
+  const loginDiv = document.getElementById('login-side');
+  const signupDiv = document.getElementById('signup-side');
+  
+  // Form Switch
+  const switchEffect = document.querySelectorAll('.switch-animation a');
+  
+  // Show Sign Up Form
+  switchEffect[0].addEventListener('click', () => {
+    loginDiv.style.transform = 'translateX(-100%)';
+    signupDiv.style.transform = 'translateX(0)';
+  });
+  
+  // Show Login Form
+  switchEffect[1].addEventListener('click', () => {
+    loginDiv.style.transform = 'translateX(0)';
+    signupDiv.style.transform = 'translateX(100%)';
+  });
+  
+      </script>
+</body>
+</html>
